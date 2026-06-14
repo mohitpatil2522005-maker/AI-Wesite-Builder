@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens for the AI Website Builder.
+ * We keep a single accent (purple) with clear roles, plus a light + dark
+ * palette. The raw CSS variables live on :root so the values can flip with
+ * the OS theme; `@theme inline` exposes them to Tailwind as utilities such as
+ * `bg-bg`, `text-fg`, `text-muted`, `border-border`, `bg-accent`, `font-mono`.
+ */
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #ffffff;
+  --bg-elevated: #faf9fc;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-fg: #ffffff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --success: #16a34a;
+  --danger: #dc2626;
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #0d0e13;
+    --bg-elevated: #16171d;
+    --border: #2e303a;
+    --code-bg: #1a1b22;
+    --accent: #c084fc;
+    --accent-fg: #1a1b22;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --success: #4ade80;
+    --danger: #f87171;
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elevated: var(--bg-elevated);
+  --color-surface: var(--code-bg);
+  --color-fg: var(--text-h);
+  --color-muted: var(--text);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-bg);
+  --color-accent-border: var(--accent-border);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--sans);
+  --font-heading: var(--heading);
+  --font-mono: var(--mono);
+
+  --shadow-soft: var(--shadow);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--text-h);
+    background: var(--bg);
+    letter-spacing: 0.1px;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--heading);
+    color: var(--text-h);
+    margin: 0;
+  }
+}
+
+/* Hide scrollbars on the trace/preview panes for a cleaner editor feel. */
+@utility scrollbar-thin {
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 9999px;
+  }
+}
+
+/* Pulsing dot used while the agent is generating. */
+@keyframes awb-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+}
+
+@utility animate-pulse-dot {
+  animation: awb-pulse 1.1s ease-in-out infinite;
+}
